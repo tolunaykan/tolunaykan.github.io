@@ -57,7 +57,6 @@ label{display:block;font-weight:700;margin-bottom:8px}
 select{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:18px}
 .form p{margin:16px 0 0;color:var(--soft);font-size:16px;overflow-wrap:anywhere}
 dl{margin:0}dt{font-weight:700;margin-top:20px}dt:first-child{margin-top:0}dd{margin:4px 0 0;color:var(--soft)}
-.tr{margin-top:36px;padding-top:28px;border-top:1px solid var(--line);max-width:44em}
 .about{display:grid;grid-template-columns:200px 1fr;gap:44px;align-items:start}
 .about img{width:200px;height:200px;border-radius:44px;object-fit:cover;display:block}
 .about p{max-width:38em;margin:0 0 16px;font-size:19px}
@@ -120,7 +119,6 @@ section{padding:52px 0}.help,.about{grid-template-columns:1fr;gap:28px}.about im
       <dd>The app’s privacy policy explains what is stored and how to delete it. If you can’t find the option, email me.</dd>
     </dl>
   </div>
-  <p class="tr" lang="tr"><b>Türkçe destek:</b> Bir şey çalışmıyorsa veya aboneliğinle ilgili bir sorun varsa yukarıdaki adrese Türkçe yazabilirsin. Uygulamanın adını, iPhone modelini ve mümkünse bir ekran görüntüsünü eklersen nedenini daha çabuk bulurum.</p>
 </div></section>
 
 <section id="about"><div class="w about">
@@ -152,7 +150,7 @@ section{padding:52px 0}.help,.about{grid-template-columns:1fr;gap:28px}.about im
 </div></footer>
 
 <script>
-// id, ad, açıklama, gizlilik/koşul dosyalarının ön adı
+// id, name, description, file prefix of the privacy and terms pages
 const GROUPS = [
   ["Photos and pictures", [
     [6464086054, "Unblurify", "Sharpens blurry photos, colors old ones and turns a picture into a short video.", "unblurify"],
@@ -201,7 +199,7 @@ for (const [title, apps] of GROUPS) {
 const setMail = () => { mail.href = EMAIL + (select.value ? "?subject=" + encodeURIComponent(select.value + " support") : ""); };
 select.addEventListener("change", setMail); setMail();
 
-// 19 simge tam bir altıgen eder: 3-4-5-4-3. Ortada Unblurify durur.
+// 19 icons form a perfect hexagon: 3-4-5-4-3, with Unblurify in the center.
 const hive = document.getElementById("hive"), rows = [3, 4, 5, 4, 3];
 const order = [...APPS.slice(1, 10), APPS[0], ...APPS.slice(10)], cells = [];
 let n = 0;
@@ -212,7 +210,7 @@ rows.forEach((count, r) => { for (let c = 0; c < count; c++) {
   a.style.setProperty("--x", x + "%"); a.style.setProperty("--y", y + "%");
   hive.append(a); cells.push([a, x / 100, y / 100]);
 }});
-// İşaretçiye yakın simgeler büyür, uzaktakiler küçülür
+// Icons near the pointer grow, distant ones shrink
 const scale = (px, py) => { for (const [a, x, y] of cells) { const d = Math.hypot(x - px, (y - py) * .9); a.style.setProperty("--s", Math.max(.72, 1.22 - d * .95).toFixed(3)); } };
 scale(.5, .5);
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
